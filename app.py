@@ -67,7 +67,7 @@ interactive_logo_html = """
     const clickArea = document.getElementById('logo-click-area');
     const wrapper = document.getElementById('logo-wrapper');
     const secretText = document.getElementById('secret');
-    const phrases = ["名字藏在雾里", "引路人收到信号", "风吹来了一个名字", "火光闪烁，灵感将至"];
+    const phrases = ["名字藏在雾里", "引路人收到信号", "风吹来了一个名字", "火光闪烁，灵感将至","接下来怎么说···"];
     let isAnimating = false;
     clickArea.addEventListener('click', function(e) {
         if (isAnimating) return;
@@ -113,7 +113,7 @@ with st.sidebar:
     advanced_mode = st.toggle("✨ 开启姓名缩写专属定制", value=False)
     
     if advanced_mode:
-        custom_initials = st.text_input("输入拼音首字母", placeholder="例如：hph")
+        custom_initials = st.text_input("输入拼音首字母", placeholder="例如：ljh")
         st.caption("💡 专属模式下，字数由首字母接管，挑选更具诗意的意象词。")
         usage = "通用"
         length_limit = "由首字母个数决定"
@@ -124,7 +124,7 @@ with st.sidebar:
         
     st.markdown("---")
     
-    style = st.selectbox("你想指定什么风格？", ["随机（盲盒）", "古风", "文艺", "简约", "可爱", "二次元", "游戏ID", "沙雕", "日系"])
+    style = st.selectbox("你想指定什么风格？", ["随机（盲盒）", "古风", "文艺", "简约", "可爱", "二次元", "日系"])
     gender = st.radio("性别倾向", ["不限", "偏男性化", "偏女性化"], horizontal=True)
     vibe = st.text_area("加点特别的灵感？（选填）", placeholder="例如：想要带点遗憾感，别太中二")
     taboo = st.text_input("有没有不想出现的字或词？（选填）", placeholder="例如：雨、英文")
